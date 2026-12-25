@@ -343,7 +343,8 @@ async function konta(){
     $('yt-kropka').className='kropka'+(y.polaczone?' ok':'');
     $('yt-stan').textContent=y.polaczone?'Połączone':y.klucz?'Klucz zapisany, zaloguj się':'Nie połączone';
     $('yt-klucz').hidden=y.klucz;$('yt-polacz').hidden=!y.klucz||y.polaczone;$('yt-odlacz').hidden=!y.klucz;
-    if(y.polaczone)$('yt-kod').hidden=true;
+    $('yt-kod').hidden=!y.czeka;if(y.czeka)$('kodyt').textContent=y.czeka;
+    if(y.blad)$('by').textContent=y.blad;else if(y.polaczone)$('by').textContent='';
     $('cl-kropka').className='kropka'+(k.claude?' ok':'');$('cl-stan').textContent=k.claude?'Claude jest na komputerze':'Brak Claude na komputerze';
     if(!$('yt-kod').hidden&&!$('s-konta').hidden)zegarKont=setTimeout(konta,6000);
   }catch(e){$('by').textContent=e.message}
