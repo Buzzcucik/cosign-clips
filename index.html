@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' https://*.ts.net; img-src 'self' https://*.ts.net; manifest-src 'self'; connect-src 'self' https://*.ts.net; media-src 'self' https://*.ts.net">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' https://*.ts.net; img-src 'self' https://*.ts.net https://yt3.ggpht.com https://yt3.googleusercontent.com; manifest-src 'self'; connect-src 'self' https://*.ts.net; media-src 'self' https://*.ts.net">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cosign Clips</title>
@@ -14,8 +14,6 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html{background:var(--night)}
 body{margin:0;min-height:100vh;color:var(--ink);font:400 15px/1.55 Geist,system-ui,sans-serif;letter-spacing:-.005em;background:linear-gradient(#0a1420,#070b13 70%)}
-.niebo{position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 20% 12%,#fff9,transparent),radial-gradient(1px 1px at 72% 8%,#fff7,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff6,transparent),radial-gradient(1px 1px at 9% 44%,#fff6,transparent),radial-gradient(1px 1px at 55% 22%,#fff8,transparent),radial-gradient(1px 1px at 37% 63%,#fff5,transparent),radial-gradient(1px 1px at 93% 71%,#fff5,transparent),radial-gradient(90% 40% at 30% -5%,#8a97ff2e,transparent),radial-gradient(70% 34% at 95% 10%,#8ff0cb1c,transparent);animation:blask 7s ease-in-out infinite alternate}
-@keyframes blask{to{opacity:.65}}
 @keyframes wejscie{from{opacity:0;transform:translateY(.4em);filter:blur(10px)}}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:#070b13b0;border-bottom:1px solid var(--line)}
 .marka{font-weight:600;font-size:17px;flex:1}.marka i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:9px;box-shadow:0 0 14px var(--mint)}
@@ -87,7 +85,7 @@ h1 span{animation:ostrosc .9s var(--ease) backwards}
 .podpowiedzi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 6px}
 .podpowiedzi button{min-height:36px;border-radius:99px;font-size:13.5px;font-weight:400;border-color:var(--line);background:#0a101a8c;color:#d5dee8}
 #ustawienia{margin-top:18px;animation:wejscie .4s var(--ease) both}
-.panel,.styl,nav{backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.panel{background:rgba(11,17,28,.84)}.styl{background:rgba(11,17,28,.7)}
 .panel{border-radius:18px}
 .wejscie-karta{margin-top:8vh;padding:30px 24px 24px;border-radius:24px;background:rgba(16,20,28,.74);border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px -20px rgba(0,0,0,.8);position:relative;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .wejscie-karta::before{content:"";position:absolute;inset:0 24px auto;height:1px;background:linear-gradient(90deg,transparent,#6ee7b7,#a5b4fc,#f0abfc,transparent)}
@@ -95,15 +93,53 @@ h1 span{animation:ostrosc .9s var(--ease) backwards}
 .wejscie-karta h1{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px;background:linear-gradient(90deg,#a7f3d0,#c7d2fe,#f5d0fe);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wejscie-karta p{text-align:center;font-size:14.5px}
 .wejscie-karta .glowny{background:linear-gradient(90deg,#6ee7b7,#a5b4fc);border:0;margin-top:14px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pc{padding:0 4px 8px}.pc button{min-height:34px;font-size:13px;border-radius:99px}
 #komputer{margin-top:10px}.plik-pc{width:100%;flex-direction:column;align-items:flex-start;gap:0;margin-top:8px;padding:8px 13px;text-align:left}
 .plik-pc b{font-weight:500;font-size:14px;overflow-wrap:anywhere}.plik-pc small{color:var(--dim);font-size:12px}
-</style></head><body><div id="tlo" aria-hidden="true"></div><div id="zorza" aria-hidden="true"></div>
-<header><div class="marka"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g class="o"><path d="M24.4 53.6L25.4 51.5L25.9 49.6L26.3 47.8L26.9 46.0L27.5 44.3L28.3 42.7L29.1 41.1L30.0 39.6L31.0 38.1L32.1 36.8L33.3 35.5L34.5 34.4L35.9 33.3L37.2 32.3L38.7 31.4L40.2 30.6L41.7 29.9L43.3 29.4L44.9 28.9L46.6 28.5L48.2 28.3L49.9 28.2L51.6 28.1L53.3 28.3L55.0 28.5L56.7 28.8L58.4 29.3L60.0 29.8L61.7 30.5L63.3 31.3L64.8 32.2L66.3 33.2L67.8 34.3L69.3 35.5L70.8 36.8L72.8 37.9L73.1 37.7L73.1 35.3L72.3 33.3L71.2 31.3L69.9 29.5L68.4 27.8L66.8 26.3L65.0 24.9L63.1 23.6L61.1 22.5L59.0 21.6L56.8 20.9L54.5 20.3L52.2 20.0L49.9 19.8L47.5 19.9L45.2 20.1L42.9 20.6L40.6 21.2L38.4 22.0L36.3 23.0L34.3 24.2L32.4 25.5L30.6 27.0L28.9 28.7L27.4 30.4L26.1 32.3L24.9 34.3L23.9 36.4L23.1 38.5L22.5 40.7L22.0 42.9L21.9 45.1L21.9 47.4L22.1 49.6L22.7 51.7L24.1 53.6z"/><path d="M75.8 51.8L75.0 53.6L74.3 55.4L73.6 57.1L72.8 58.7L71.9 60.3L70.9 61.8L69.9 63.3L68.7 64.6L67.5 65.9L66.2 67.1L64.8 68.2L63.4 69.2L61.9 70.1L60.4 70.9L58.8 71.5L57.2 72.1L55.5 72.6L53.8 73.0L52.1 73.2L50.4 73.4L48.7 73.4L46.9 73.3L45.2 73.1L43.5 72.8L41.7 72.4L40.0 71.9L38.4 71.2L36.7 70.5L35.1 69.6L33.5 68.6L31.9 67.6L30.2 66.6L30.0 66.8L30.8 68.7L32.0 70.3L33.4 71.8L35.0 73.1L36.6 74.4L38.4 75.4L40.3 76.4L42.2 77.1L44.2 77.8L46.3 78.2L48.4 78.5L50.5 78.6L52.6 78.5L54.7 78.3L56.8 77.9L58.9 77.3L60.9 76.6L62.8 75.7L64.7 74.6L66.4 73.4L68.1 72.1L69.6 70.6L71.0 69.1L72.3 67.4L73.4 65.6L74.3 63.8L75.1 61.9L75.8 59.9L76.2 57.9L76.5 55.9L76.5 53.8L76.1 51.8z"/></g><path class="d" d="M2.5 65.6L5.4 65.7L8.3 66.0L11.2 66.2L14.1 66.5L17.0 66.7L19.9 66.9L22.8 67.1L25.7 67.2L28.7 67.2L31.6 67.2L34.5 67.1L37.4 66.9L40.2 66.6L43.1 66.2L46.0 65.7L48.8 65.0L51.6 64.3L54.4 63.5L57.1 62.5L59.8 61.5L62.5 60.3L65.1 59.0L67.6 57.7L70.1 56.2L72.6 54.7L75.0 53.1L77.4 51.4L79.7 49.6L82.0 47.8L84.3 46.0L86.5 44.1L88.7 42.2L90.9 40.3L93.1 38.4L95.3 36.5L97.6 34.7L97.4 34.5L94.9 35.9L92.3 37.3L89.7 38.6L87.1 39.9L84.5 41.1L81.9 42.3L79.3 43.5L76.8 44.7L74.2 45.8L71.6 46.9L69.1 47.9L66.5 48.9L64.0 49.9L61.5 50.8L58.9 51.8L56.4 52.6L53.9 53.5L51.4 54.3L48.9 55.1L46.3 55.9L43.8 56.7L41.2 57.4L38.6 58.1L36.0 58.8L33.3 59.5L30.7 60.2L28.0 60.8L25.2 61.4L22.4 62.0L19.7 62.6L16.8 63.1L14.0 63.6L11.1 64.1L8.3 64.6L5.4 65.0L2.5 65.3z"/></svg>Cosign Clips</div><div class="stan" id="stan"></div></header>
+.i{width:20px;height:20px;flex:none}.i.m{width:16px;height:16px}
+.siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:12px}
+.kafel{position:relative;display:block;padding:0;min-height:0;aspect-ratio:9/16;overflow:hidden;border-radius:14px;border-color:var(--line);background:#0b111c;text-align:left}
+.kafel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kafel .cien{position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#05080ee6)}
+.kafel b{position:absolute;left:10px;right:10px;bottom:9px;font-size:13px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kafel .ocena{position:absolute;left:8px;top:8px;margin:0;background:#07101ad9;font-size:12px}
+.znak{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:4px;padding:4px 7px;border-radius:99px;background:#07101ad9;font-size:11px}
+.glowka{display:flex;align-items:center;gap:8px}.glowka .adres{flex:1}.maly{min-height:36px;min-width:36px;padding:0 8px;border-color:transparent;background:none;color:var(--dim)}
+.maly.pewny{color:var(--bad);border-color:var(--bad)}
+dialog{border:0;padding:0;color:inherit;background:none;width:100%;max-width:600px;max-height:none;margin:auto auto 0}dialog::backdrop{background:#03060be0}
+.arkusz{background:#0d1420;border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;animation:wjazd .32s var(--ease)}
+@keyframes wjazd{from{transform:translateY(40%);opacity:0}}
+.arkusz video{max-height:46vh;margin:8px 0 12px}.arkusz h3{margin:0;flex:1;font-size:17px;font-weight:600;line-height:1.3}
+.kanaly{display:flex;flex-wrap:wrap;gap:8px}.kanal{min-height:44px;border-radius:99px;padding:4px 14px 4px 5px;font-size:14px}
+.kanal img,.awatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--wash);flex:none}
+.kanal[aria-pressed=true]{border-color:var(--mint);background:#8ff0cb1f;box-shadow:0 0 0 1px var(--mint)}
+.wiersz{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.wiersz:last-child{border:0}
+.wiersz .t{flex:1;min-width:0}.wiersz .t b{display:block;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wiersz .t small{color:var(--dim);font-size:12.5px}.wiersz .t small.blad{color:var(--bad)}
+.wiersz .mini{width:38px;height:58px;border-radius:7px;object-fit:cover;background:var(--wash);flex:none}.wiersz input{min-height:38px;font-size:16px;padding:0 9px}
+.dwa{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dwa label{margin-top:12px}.pusto{text-align:center;padding:34px 20px}.pusto .i{width:38px;height:38px;color:var(--mint);margin:0 auto 10px;display:block}
+.licz{display:flex;align-items:center;border:1px solid var(--line2);border-radius:10px;background:var(--wash)}.licz button{border:0;background:none;width:44px;font-size:20px}.licz output{flex:1;text-align:center;font-weight:600}
+.podsum{margin:14px 0 12px;font-size:14px;color:#dfe7ef}.yt-btn{background:#fff;color:#111;border-color:#fff}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:9;max-width:568px;margin:0 auto;padding:12px 16px;border-radius:14px;background:#12202b;border:1px solid var(--mint);text-align:center;font-size:14px;animation:wejscie .3s var(--ease)}
+input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-width:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-logo" viewBox="0 0 100 100"><g class="o"><path d="M24.4 53.6L25.4 51.5L25.9 49.6L26.3 47.8L26.9 46.0L27.5 44.3L28.3 42.7L29.1 41.1L30.0 39.6L31.0 38.1L32.1 36.8L33.3 35.5L34.5 34.4L35.9 33.3L37.2 32.3L38.7 31.4L40.2 30.6L41.7 29.9L43.3 29.4L44.9 28.9L46.6 28.5L48.2 28.3L49.9 28.2L51.6 28.1L53.3 28.3L55.0 28.5L56.7 28.8L58.4 29.3L60.0 29.8L61.7 30.5L63.3 31.3L64.8 32.2L66.3 33.2L67.8 34.3L69.3 35.5L70.8 36.8L72.8 37.9L73.1 37.7L73.1 35.3L72.3 33.3L71.2 31.3L69.9 29.5L68.4 27.8L66.8 26.3L65.0 24.9L63.1 23.6L61.1 22.5L59.0 21.6L56.8 20.9L54.5 20.3L52.2 20.0L49.9 19.8L47.5 19.9L45.2 20.1L42.9 20.6L40.6 21.2L38.4 22.0L36.3 23.0L34.3 24.2L32.4 25.5L30.6 27.0L28.9 28.7L27.4 30.4L26.1 32.3L24.9 34.3L23.9 36.4L23.1 38.5L22.5 40.7L22.0 42.9L21.9 45.1L21.9 47.4L22.1 49.6L22.7 51.7L24.1 53.6z"/><path d="M75.8 51.8L75.0 53.6L74.3 55.4L73.6 57.1L72.8 58.7L71.9 60.3L70.9 61.8L69.9 63.3L68.7 64.6L67.5 65.9L66.2 67.1L64.8 68.2L63.4 69.2L61.9 70.1L60.4 70.9L58.8 71.5L57.2 72.1L55.5 72.6L53.8 73.0L52.1 73.2L50.4 73.4L48.7 73.4L46.9 73.3L45.2 73.1L43.5 72.8L41.7 72.4L40.0 71.9L38.4 71.2L36.7 70.5L35.1 69.6L33.5 68.6L31.9 67.6L30.2 66.6L30.0 66.8L30.8 68.7L32.0 70.3L33.4 71.8L35.0 73.1L36.6 74.4L38.4 75.4L40.3 76.4L42.2 77.1L44.2 77.8L46.3 78.2L48.4 78.5L50.5 78.6L52.6 78.5L54.7 78.3L56.8 77.9L58.9 77.3L60.9 76.6L62.8 75.7L64.7 74.6L66.4 73.4L68.1 72.1L69.6 70.6L71.0 69.1L72.3 67.4L73.4 65.6L74.3 63.8L75.1 61.9L75.8 59.9L76.2 57.9L76.5 55.9L76.5 53.8L76.1 51.8z"/></g><path class="d" d="M2.5 65.6L5.4 65.7L8.3 66.0L11.2 66.2L14.1 66.5L17.0 66.7L19.9 66.9L22.8 67.1L25.7 67.2L28.7 67.2L31.6 67.2L34.5 67.1L37.4 66.9L40.2 66.6L43.1 66.2L46.0 65.7L48.8 65.0L51.6 64.3L54.4 63.5L57.1 62.5L59.8 61.5L62.5 60.3L65.1 59.0L67.6 57.7L70.1 56.2L72.6 54.7L75.0 53.1L77.4 51.4L79.7 49.6L82.0 47.8L84.3 46.0L86.5 44.1L88.7 42.2L90.9 40.3L93.1 38.4L95.3 36.5L97.6 34.7L97.4 34.5L94.9 35.9L92.3 37.3L89.7 38.6L87.1 39.9L84.5 41.1L81.9 42.3L79.3 43.5L76.8 44.7L74.2 45.8L71.6 46.9L69.1 47.9L66.5 48.9L64.0 49.9L61.5 50.8L58.9 51.8L56.4 52.6L53.9 53.5L51.4 54.3L48.9 55.1L46.3 55.9L43.8 56.7L41.2 57.4L38.6 58.1L36.0 58.8L33.3 59.5L30.7 60.2L28.0 60.8L25.2 61.4L22.4 62.0L19.7 62.6L16.8 63.1L14.0 63.6L11.1 64.1L8.3 64.6L5.4 65.0L2.5 65.3z"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path fill="#ff0033" d="M23 7.200a3 3 0 0 0-2.100-2.100C19 4.600 12 4.600 12 4.600s-7 0-8.900.5A3 3 0 0 0 1 7.200 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.800 3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .5-4.800 31 31 0 0 0-.5-4.800z"/><path fill="#fff" d="M9.700 15.500V8.500l6 3.500z"/></symbol>
+<symbol id="i-udostepnij" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M8 7l4-4 4 4M6 11H5v9.500h14V11h-1"/></g></symbol>
+<symbol id="i-zegar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></g></symbol>
+<symbol id="i-kalendarz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></g></symbol>
+<symbol id="i-kosz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13"/></g></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></g></symbol>
+<symbol id="i-blad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.500v.1"/><circle cx="12" cy="12" r="8.500"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></g></symbol>
+<symbol id="i-graj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.500v13l10.500-6.500z"/></g></symbol>
+<symbol id="i-komputer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="11.500" rx="2"/><path d="M9 20h6M12 16v4"/></g></symbol>
+<symbol id="i-wklej" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="2.500"/><path d="M9.500 5V3.500h5V5M9.500 11h5M9.500 15h5"/></g></symbol>
+</svg><div id="tlo" aria-hidden="true"></div><div id="zorza" aria-hidden="true"></div>
+<header><div class="marka"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>Cosign Clips</div><div class="stan" id="stan"></div></header>
 <main>
 <form id="wejscie" class="wejscie-karta" hidden>
-  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g class="o"><path d="M24.4 53.6L25.4 51.5L25.9 49.6L26.3 47.8L26.9 46.0L27.5 44.3L28.3 42.7L29.1 41.1L30.0 39.6L31.0 38.1L32.1 36.8L33.3 35.5L34.5 34.4L35.9 33.3L37.2 32.3L38.7 31.4L40.2 30.6L41.7 29.9L43.3 29.4L44.9 28.9L46.6 28.5L48.2 28.3L49.9 28.2L51.6 28.1L53.3 28.3L55.0 28.5L56.7 28.8L58.4 29.3L60.0 29.8L61.7 30.5L63.3 31.3L64.8 32.2L66.3 33.2L67.8 34.3L69.3 35.5L70.8 36.8L72.8 37.9L73.1 37.7L73.1 35.3L72.3 33.3L71.2 31.3L69.9 29.5L68.4 27.8L66.8 26.3L65.0 24.9L63.1 23.6L61.1 22.5L59.0 21.6L56.8 20.9L54.5 20.3L52.2 20.0L49.9 19.8L47.5 19.9L45.2 20.1L42.9 20.6L40.6 21.2L38.4 22.0L36.3 23.0L34.3 24.2L32.4 25.5L30.6 27.0L28.9 28.7L27.4 30.4L26.1 32.3L24.9 34.3L23.9 36.4L23.1 38.5L22.5 40.7L22.0 42.9L21.9 45.1L21.9 47.4L22.1 49.6L22.7 51.7L24.1 53.6z"/><path d="M75.8 51.8L75.0 53.6L74.3 55.4L73.6 57.1L72.8 58.7L71.9 60.3L70.9 61.8L69.9 63.3L68.7 64.6L67.5 65.9L66.2 67.1L64.8 68.2L63.4 69.2L61.9 70.1L60.4 70.9L58.8 71.5L57.2 72.1L55.5 72.6L53.8 73.0L52.1 73.2L50.4 73.4L48.7 73.4L46.9 73.3L45.2 73.1L43.5 72.8L41.7 72.4L40.0 71.9L38.4 71.2L36.7 70.5L35.1 69.6L33.5 68.6L31.9 67.6L30.2 66.6L30.0 66.8L30.8 68.7L32.0 70.3L33.4 71.8L35.0 73.1L36.6 74.4L38.4 75.4L40.3 76.4L42.2 77.1L44.2 77.8L46.3 78.2L48.4 78.5L50.5 78.6L52.6 78.5L54.7 78.3L56.8 77.9L58.9 77.3L60.9 76.6L62.8 75.7L64.7 74.6L66.4 73.4L68.1 72.1L69.6 70.6L71.0 69.1L72.3 67.4L73.4 65.6L74.3 63.8L75.1 61.9L75.8 59.9L76.2 57.9L76.5 55.9L76.5 53.8L76.1 51.8z"/></g><path class="d" d="M2.5 65.6L5.4 65.7L8.3 66.0L11.2 66.2L14.1 66.5L17.0 66.7L19.9 66.9L22.8 67.1L25.7 67.2L28.7 67.2L31.6 67.2L34.5 67.1L37.4 66.9L40.2 66.6L43.1 66.2L46.0 65.7L48.8 65.0L51.6 64.3L54.4 63.5L57.1 62.5L59.8 61.5L62.5 60.3L65.1 59.0L67.6 57.7L70.1 56.2L72.6 54.7L75.0 53.1L77.4 51.4L79.7 49.6L82.0 47.8L84.3 46.0L86.5 44.1L88.7 42.2L90.9 40.3L93.1 38.4L95.3 36.5L97.6 34.7L97.4 34.5L94.9 35.9L92.3 37.3L89.7 38.6L87.1 39.9L84.5 41.1L81.9 42.3L79.3 43.5L76.8 44.7L74.2 45.8L71.6 46.9L69.1 47.9L66.5 48.9L64.0 49.9L61.5 50.8L58.9 51.8L56.4 52.6L53.9 53.5L51.4 54.3L48.9 55.1L46.3 55.9L43.8 56.7L41.2 57.4L38.6 58.1L36.0 58.8L33.3 59.5L30.7 60.2L28.0 60.8L25.2 61.4L22.4 62.0L19.7 62.6L16.8 63.1L14.0 63.6L11.1 64.1L8.3 64.6L5.4 65.0L2.5 65.3z"/></svg>
+  <svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>
   <h1>Cosign Clips</h1>
   <p>Połącz telefon ze swoim komputerem. Zrobisz to tylko raz.</p>
   <div>
@@ -121,7 +157,7 @@ h1 span{animation:ostrosc .9s var(--ease) backwards}
     <div class="box">
       <textarea id="link" rows="2" inputmode="url" autocapitalize="none" aria-label="Link do filmu" placeholder="Wklej link z YouTube, TikToka lub Twitcha"></textarea>
       <div class="plik-nazwa" id="plik-nazwa" hidden></div>
-      <div class="pc"><button type="button" id="z-pc" aria-expanded="false">Film z komputera</button></div>
+      <div class="pc"><button type="button" id="wklej"><svg class="i m"><use href="#i-wklej"/></svg>Wklej</button> <button type="button" id="z-pc" aria-expanded="false"><svg class="i m"><use href="#i-komputer"/></svg>Film z komputera</button></div>
       <input id="plik" type="file" accept="video/*" hidden>
       <div class="pasek">
         <button type="button" class="ic" id="dodaj" aria-label="Dodaj film z telefonu"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -154,36 +190,57 @@ h1 span{animation:ostrosc .9s var(--ease) backwards}
     </div>
   </form>
 </section>
-<section id="s-klipy" hidden><h2>Twoje klipy</h2><p id="pusto">Jeszcze nic tu nie ma.</p><div id="lista" aria-live="polite"></div></section>
+<section id="s-klipy" hidden><h2>Twoje klipy</h2><div class="panel pusto" id="pusto" hidden><svg class="i"><use href="#i-graj"/></svg>Tu pojawią się Twoje klipy.<br><button type="button" class="glowny" style="margin-top:16px" data-idz="nowy">Zrób pierwsze klipy</button></div><div id="lista" aria-live="polite"></div></section>
+<section id="s-plan" hidden>
+  <h2>Zaplanuj publikacje</h2>
+  <div class="panel pusto" id="plan-brak" hidden><svg class="i"><use href="#i-yt"/></svg>Najpierw podłącz kanał YouTube.<br><button type="button" class="glowny" style="margin-top:16px" data-idz="konta">Podłącz kanał</button></div>
+  <div class="panel" id="plan-form" hidden>
+    <label>Kanały</label><div class="kanaly" id="p-kanaly"></div>
+    <div class="dwa">
+      <div><label for="p-data">Dzień</label><input type="date" id="p-data"></div>
+      <div><label for="p-godz">Pierwszy film o</label><input type="time" id="p-godz"></div>
+      <div><label>Filmów na kanał</label><div class="licz" id="p-ile"></div></div>
+      <div><label for="p-odstep">Odstęp</label><select id="p-odstep"><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 godz.</option><option value="120">2 godz.</option><option value="180">3 godz.</option><option value="240">4 godz.</option></select></div>
+    </div>
+    <p class="podsum" id="p-podsum"></p>
+    <button type="button" class="glowny" id="p-pokaz"><svg class="i"><use href="#i-kalendarz"/></svg>Pokaż plan</button>
+    <div class="opcja" style="margin-top:12px"><div>Powtarzaj codziennie<small id="p-auto-opis"></small></div><input type="checkbox" id="p-auto" aria-label="Powtarzaj codziennie"></div>
+    <div class="blad" id="bp" role="alert"></div>
+  </div>
+  <div id="kolejka"></div>
+</section>
 <section id="s-konta" hidden>
-  <h2>YouTube</h2>
+  <h2>Kanały YouTube</h2>
   <div class="panel">
-    <div><span class="kropka" id="yt-kropka"></span><span id="yt-stan">Sprawdzam…</span></div>
+    <div id="yt-kanaly"></div>
     <div id="yt-klucz" hidden>
-      <p style="margin-top:12px">Raz potrzebny jest własny, darmowy klucz z Google:</p>
+      <p>Raz potrzebny jest własny, darmowy klucz z Google:</p>
       <ol><li>Wejdź na <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noreferrer">console.cloud.google.com</a>, utwórz projekt i włącz YouTube Data API v3.</li>
       <li>Skonfiguruj ekran zgody (External) i dodaj siebie jako testera.</li>
       <li>Utwórz OAuth Client ID typu „TVs and Limited Input devices”.</li></ol>
       <form id="klucz"><label for="cid">Client ID</label><input id="cid" autocapitalize="none" required><label for="cs">Client secret</label><input id="cs" type="password" required><button class="glowny" style="margin-top:12px">Zapisz klucz</button></form>
     </div>
-    <div id="yt-kod" hidden><p style="margin-top:12px">Otwórz stronę Google, zaloguj się na swoje konto i wpisz kod:</p><div class="kod" id="kodyt"></div><a class="btn glowny" id="adresyt" href="https://www.google.com/device" target="_blank" rel="noreferrer">Otwórz google.com/device</a></div>
-    <div class="rzad" style="margin-top:12px"><button type="button" id="yt-polacz" hidden>Zaloguj na YouTube</button><button type="button" id="yt-odlacz" hidden>Usuń konto i klucz</button></div>
+    <div id="yt-kod" hidden><p style="margin-top:12px">Otwórz stronę Google, wpisz kod i <b>wybierz kanał</b>, który chcesz dodać:</p><div class="kod" id="kodyt"></div><div class="rzad"><button type="button" id="kopiuj">Kopiuj kod</button><a class="btn yt-btn" href="https://www.google.com/device" target="_blank" rel="noreferrer">Otwórz Google</a></div></div>
+    <button type="button" class="glowny" id="yt-polacz" style="margin-top:12px" hidden><svg class="i"><use href="#i-yt"/></svg>Dodaj kanał</button>
     <div class="blad" id="by" role="alert"></div>
   </div>
   <h2>TikTok</h2>
-  <div class="panel"><div><span class="kropka"></span>Bez logowania w aplikacji</div><p style="margin:10px 0 0">Pod klipem stuknij <b>Udostępnij</b> i wybierz TikTok. Publikowanie bezpośrednie wymaga aplikacji zatwierdzonej przez TikToka.</p></div>
+  <div class="panel"><div class="glowka"><svg class="i"><use href="#i-udostepnij"/></svg>Bez logowania w aplikacji</div><p style="margin:10px 0 0">Pod klipem stuknij <b>Udostępnij</b> i wybierz TikTok. Publikowanie bezpośrednie wymaga aplikacji zatwierdzonej przez TikToka.</p></div>
   <h2>AI</h2>
   <div class="panel"><div><span class="kropka" id="cl-kropka"></span><span id="cl-stan">Claude</span></div><p style="margin:10px 0 0">Jeśli przy klipach widzisz, że Claude nie odpowiedział: na komputerze uruchom Claude Code i wpisz /login.</p></div>
-  <h2>Ten telefon</h2>
-  <div class="panel"><button type="button" id="wyloguj" style="width:100%">Rozłącz ten telefon</button></div>
+  <h2>Rozłączanie</h2>
+  <div class="panel"><div class="rzad"><button type="button" id="wyloguj">Rozłącz telefon</button><button type="button" id="yt-odlacz" hidden>Usuń klucz Google</button></div></div>
 </section>
 </div>
 </main>
 <nav id="nav" hidden>
   <button data-s="nowy" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nowy</button>
   <button data-s="klipy"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg>Klipy</button>
+  <button data-s="plan"><svg viewBox="0 0 24 24"><use href="#i-kalendarz"/></svg>Plan</button>
   <button data-s="konta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.5-3.5 4.3-5 7.5-5s6 1.5 7.5 5"/></svg>Konta</button>
 </nav>
+<dialog id="arkusz" aria-label="Szczegóły"><div class="arkusz" id="arkusz-w"></div></dialog>
+<div id="toast" role="status" hidden></div>
 <script>
 const $=id=>document.getElementById(id);
 const el=(tag,props={},...dzieci)=>{const e=Object.assign(document.createElement(tag),props);e.append(...dzieci);return e};
@@ -266,6 +323,7 @@ $('z-pc').onclick=async()=>{
 };
 const SZYBKIE=[['Shorty 20–60 s',{ile:5,dlugosc:'20-60'}],['Jeden hit',{ile:1,dlugosc:'20-60'}],['Dużo krótkich',{ile:10,dlugosc:'10-30'}],['Długie 1–3 min',{ile:3,dlugosc:'60-180'}]];
 for(const [napis,z] of SZYBKIE){const b=el('button',{type:'button',textContent:napis});b.onclick=()=>{Object.assign(o,z);zapamietaj();for(const id of ['ile','dlugosc']){$(id).replaceChildren()}rysujSegmenty();$('bn').textContent='';for(const x of $('szybkie').children)x.style.borderColor=x===b?'var(--mint)':''};$('szybkie').append(b)}
+$('wklej').onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(!t)throw 0;$('link').value=t;$('bn').textContent=''}catch{$('link').focus();toast('Przytrzymaj pole i wybierz Wklej')}};
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('zjechany',scrollY>20),{passive:true});
 let tloJest=false;
 function tlo(){
@@ -276,102 +334,223 @@ function tlo(){
 }
 tlo();
 
+/* ---- drobiazgi ---- */
+function ikona(nazwa,klasa='i'){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class',klasa);s.setAttribute('aria-hidden','true');u.setAttribute('href','#i-'+nazwa);s.append(u);return s}
+const guzik=(napis,ik,klik,klasa='')=>{const b=el('button',{type:'button',className:klasa},...(ik?[ikona(ik)]:[]),napis);b.onclick=()=>klik(b);return b};
+let zegarToast;
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(zegarToast);zegarToast=setTimeout(()=>$('toast').hidden=true,3800);
+  if($('arkusz').open)$('arkusz').append($('toast'));else document.body.append($('toast'))}
+// pierwsze stuknięcie pyta, drugie robi
+function pewne(b,akcja){if(b.dataset.pewny){akcja();return}b.dataset.pewny=1;b.classList.add('pewny');const stare=[...b.childNodes];b.replaceChildren('Na pewno?');setTimeout(()=>{delete b.dataset.pewny;b.classList.remove('pewny');b.replaceChildren(...stare)},3000)}
+const kiedyNapis=t=>{const d=new Date(t*1000),dzis=new Date(),jutro=new Date();jutro.setDate(jutro.getDate()+1);const g=d.toLocaleTimeString('pl',{hour:'2-digit',minute:'2-digit'});
+  return (d.toDateString()===dzis.toDateString()?'dziś':d.toDateString()===jutro.toDateString()?'jutro':d.toLocaleDateString('pl',{weekday:'short',day:'numeric',month:'short'}))+' '+g};
+const naDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function arkusz(tytul,...tresc){
+  $('arkusz-w').replaceChildren(el('div',{className:'glowka'},el('h3',{textContent:tytul}),guzik('','x',()=>$('arkusz').close(),'maly')),...tresc);
+  $('arkusz-w').querySelector('.maly').setAttribute('aria-label','Zamknij');
+  if(!$('arkusz').open)$('arkusz').showModal();$('arkusz-w').scrollTop=0;
+}
+$('arkusz').onclick=e=>{if(e.target===$('arkusz'))$('arkusz').close()};
+$('arkusz').onclose=()=>{document.body.append($('toast'));$('arkusz-w').replaceChildren()};
+
 /* ---- zakładki ---- */
+const EKRANY=['nowy','klipy','plan','konta'];
 function pokaz(s){
-  for(const n of ['nowy','klipy','konta'])$('s-'+n).hidden=n!==s;
+  if(!EKRANY.includes(s))s='nowy';
+  for(const n of EKRANY)$('s-'+n).hidden=n!==s;
   for(const b of $('nav').children)b.dataset.s===s?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  scrollTo(0,0);if(s==='konta')konta();
+  pisz('ekran',s);scrollTo(0,0);if(s==='konta')konta();if(s==='plan'){konta();plan()}
 }
 for(const b of $('nav').children)b.onclick=()=>pokaz(b.dataset.s);
+for(const b of document.querySelectorAll('[data-idz]'))b.onclick=()=>pokaz(b.dataset.idz);
+
+/* ---- kanały ---- */
+let kanaly=[];
+function awatar(k){const i=el('img',{className:'awatar',alt:'',referrerPolicy:'no-referrer'});i.onerror=()=>i.style.visibility='hidden';i.src=k.zdjecie;return i}
+// wybor: Set z id; jeden=true pozwala zaznaczyć tylko jeden kanał
+function wyborKanalow(gdzie,wybor,jeden,zmiana=()=>{}){
+  gdzie.replaceChildren(...kanaly.map(k=>{
+    const b=el('button',{type:'button',className:'kanal'},awatar(k),k.nazwa);b.setAttribute('aria-pressed',wybor.has(k.id));
+    b.onclick=()=>{if(jeden){wybor.clear();wybor.add(k.id)}else wybor.has(k.id)?wybor.delete(k.id):wybor.add(k.id);wyborKanalow(gdzie,wybor,jeden,zmiana);zmiana()};
+    return b}));
+}
 
 /* ---- klipy ---- */
 const karty=new Map();
-async function udostepnij(c,nazwa,przycisk){
-  przycisk.disabled=true;
+async function udostepnij(c,nazwa,b){
+  const napis=t=>b.replaceChildren(ikona('udostepnij'),t);b.disabled=true;
   try{
-    if(!c.gotowy){przycisk.textContent='Pobieram…';const b=await(await fetch(baza+c.url)).blob();c.gotowy=new File([b],nazwa,{type:'video/mp4'});przycisk.textContent='Stuknij, by udostępnić';return}
+    if(!c.gotowy){napis('Pobieram…');const d=await(await fetch(baza+c.url)).blob();c.gotowy=new File([d],nazwa,{type:'video/mp4'});napis('Stuknij jeszcze raz');return}
     if(navigator.canShare?.({files:[c.gotowy]}))await navigator.share({files:[c.gotowy]});
     else el('a',{href:URL.createObjectURL(c.gotowy),download:nazwa}).click();
-  }catch(e){if(e.name!=='AbortError')przycisk.textContent='Nie udało się'}
-  finally{przycisk.disabled=false}
+    napis('Udostępnij');
+  }catch(e){napis(e.name==='AbortError'?'Udostępnij':'Nie udało się')}
+  finally{b.disabled=false}
+}
+const STANY={czeka:['zegar','Czeka na wysłanie'],wysyla:['zegar','Wysyłam…'],wyslane:['ok','Na YouTube'],blad:['blad','Błąd']};
+function stanNapis(y){
+  if(y.stan==='wyslane')return y.kiedy&&y.kiedy*1000>Date.now()?`Publikacja ${kiedyNapis(y.kiedy)}`:'Na YouTube';
+  if(y.stan==='blad')return y.info||'Nie udało się';
+  return y.info||(y.kiedy?`Zaplanowany na ${kiedyNapis(y.kiedy)}`:STANY[y.stan][1]);
 }
 function formYT(p,c,n){
-  const tytul=el('input',{value:`${c.hook} #shorts`.slice(0,100),maxLength:100});
-  const opis=el('textarea',{value:`${c.hook}\n\n#shorts #viral #fyp`,maxLength:4000});
-  const widz=el('select',{},el('option',{value:'private',textContent:'Prywatny'}),el('option',{value:'unlisted',textContent:'Niepubliczny (z linkiem)'}),el('option',{value:'public',textContent:'Publiczny'}));
-  const wynik=el('div',{className:'uwaga'});
-  const wyslij=el('button',{type:'button',className:'glowny',textContent:'Wyślij na YouTube'});
-  wyslij.style.marginTop='12px';
-  wyslij.onclick=async()=>{wyslij.disabled=true;wynik.textContent='Wysyłam…';
-    try{const r=await api('/api/youtube/wyslij',{dane:{praca:p.id,nr:n,tytul:tytul.value,opis:opis.value,widocznosc:widz.value}});
-      wynik.textContent=r.widocznosc===widz.value?'Wysłane: ':'Wysłane, ale YouTube zostawił film prywatny: ';wynik.append(el('a',{href:r.adres,target:'_blank',rel:'noreferrer',textContent:r.adres}))}
-    catch(x){wynik.textContent=x.message;wyslij.disabled=false}};
-  return el('div',{hidden:true},el('label',{textContent:'Tytuł'}),tytul,el('label',{textContent:'Opis'}),opis,el('label',{textContent:'Widoczność'}),widz,wyslij,wynik);
+  if(!kanaly.length)return el('div',{},el('p',{textContent:'Najpierw podłącz kanał YouTube.'}),guzik('Podłącz kanał','yt',()=>{$('arkusz').close();pokaz('konta')},'glowny'));
+  const ost=czytaj('kanal'),wybor=new Set([kanaly.find(k=>k.id===ost)?.id||kanaly[0].id]),gdzie=el('div',{className:'kanaly'});wyborKanalow(gdzie,wybor,true);
+  const tytul=el('input',{value:`${c.hook} #shorts`.replace(/[<>]/g,'').slice(0,100),maxLength:100});
+  const opis=el('textarea',{value:`${c.hook}\n\n#shorts`.replace(/[<>]/g,''),maxLength:4000});
+  const widz=el('select',{},el('option',{value:'public',textContent:'Publiczny'}),el('option',{value:'unlisted',textContent:'Niepubliczny (z linkiem)'}),el('option',{value:'private',textContent:'Prywatny'}));
+  widz.value=czytaj('widocznosc')||'private';
+  const data=el('input',{type:'date',value:naDate(new Date(Date.now()+(new Date().getHours()>=12||new Date().getHours()===11&&new Date().getMinutes()>54?864e5:0)))}),godz=el('input',{type:'time',value:'12:00'});
+  const termin=el('div',{className:'dwa',hidden:true},el('div',{},el('label',{textContent:'Dzień'}),data),el('div',{},el('label',{textContent:'Godzina'}),godz));
+  const seg=el('div',{className:'seg'}),polewidz=el('div',{},el('label',{textContent:'Widoczność'}),widz);let pozniej=false;
+  const wynik=el('div',{className:'blad'}),wyslij=guzik('','yt',async()=>{
+    wyslij.disabled=true;wynik.textContent='';
+    try{
+      const wpis={praca:p.id,nr:n,kanal:[...wybor][0],tytul:tytul.value.trim(),opis:opis.value,widocznosc:pozniej?'public':widz.value,kiedy:null};
+      if(!wpis.tytul)throw new Error('Wpisz tytuł.');
+      if(/[<>]/.test(wpis.tytul+wpis.opis))throw new Error('YouTube nie pozwala na znaki < i >.');
+      if(pozniej){wpis.kiedy=Math.floor(new Date(`${data.value}T${godz.value}`).getTime()/1000);if(!(wpis.kiedy*1000>Date.now()+3e5))throw new Error('Wybierz godzinę co najmniej 5 minut od teraz.')}
+      await api('/api/plan',{dane:{wpisy:[wpis]}});pisz('kanal',wpis.kanal);if(!pozniej)pisz('widocznosc',widz.value);
+      $('arkusz').close();toast(pozniej?`Zaplanowane na ${kiedyNapis(wpis.kiedy)}`:'Wysyłam na YouTube');odswiez();
+    }catch(x){wynik.textContent=x.message}finally{wyslij.disabled=false}},'glowny');
+  const tryb=v=>{pozniej=v;termin.hidden=!v;polewidz.hidden=v;[...seg.children].forEach((b,i)=>b.setAttribute('aria-pressed',!!i===v));wyslij.replaceChildren(ikona('yt'),v?'Zaplanuj':'Wyślij teraz')};
+  seg.append(guzik('Teraz','',()=>tryb(false)),guzik('O godzinie','',()=>tryb(true)));tryb(false);wyslij.style.marginTop='14px';
+  return el('div',{},el('label',{textContent:'Kanał'}),gdzie,el('label',{textContent:'Tytuł'}),tytul,el('label',{textContent:'Opis'}),opis,el('label',{textContent:'Kiedy'}),seg,termin,polewidz,wyslij,wynik);
+}
+function otworzKlip(p,c,n){
+  const u=guzik('Udostępnij','udostepnij',b=>udostepnij(c,`cosign-${p.id}-${n}.mp4`,b)),yt=el('div',{hidden:true,style:'padding-top:14px'});
+  const y=guzik('YouTube','yt',async()=>{if(!yt.hidden){yt.hidden=true;return}y.disabled=true;await konta();y.disabled=false;yt.replaceChildren(formYT(p,c,n));yt.hidden=false;film.pause();yt.scrollIntoView({behavior:'smooth',block:'start'})},'yt-btn');
+  const juz=c.yt.map(w=>el('div',{className:'wiersz'},ikona('yt'),el('div',{className:'t'},el('b',{textContent:w.nazwa}),el('small',{className:w.stan==='blad'?'blad':'',textContent:stanNapis(w)})),...(w.adres?[el('a',{href:w.adres,target:'_blank',rel:'noreferrer',textContent:'Otwórz'})]:[])));
+  const film=el('video',{src:baza+c.podglad,poster:baza+c.okladka,controls:true,playsInline:true,autoplay:true});
+  arkusz(c.hook,film,el('div',{className:'adres',style:'margin-bottom:10px',textContent:`${c.ocena}/100${c.powod?' · '+c.powod:''}`}),el('div',{className:'rzad'},u,y),...juz,yt);
 }
 function karta(p){
-  let k=karty.get(p.id);const podpis=p.stan+p.krok+p.opis+p.klipy.length;
-  if(k&&k.dataset.p===podpis)return k;
-  const nowa=el('div',{className:'panel'},el('div',{className:'adres',textContent:`${p.nazwa||p.link||''} · ${p.opcje?.styl||''}`}));
-  nowa.dataset.p=podpis;
+  let k=karty.get(p.id);const podpis=JSON.stringify([p.stan,p.krok,p.opis,p.klipy.map(c=>c.yt.map(y=>[y.stan,y.kiedy]))]);
+  if(k&&k.dataset.p===podpis){k.dane=p;return k}
+  const nowa=el('div',{className:'panel'});nowa.dataset.p=podpis;nowa.dane=p;if(k)nowa.style.animation='none';
+  const g=el('div',{className:'glowka'},el('div',{className:'adres',textContent:`${(p.nazwa||'').replace(/^https?:\/\/(www\.)?/,'')} · ${p.opcje?.styl||''}`}));
+  if(p.stan!=='trwa'){const b=guzik('','kosz',b=>pewne(b,async()=>{try{await api('/api/prace/'+p.id,{metoda:'DELETE'});odswiez()}catch(x){toast(x.message)}}),'maly');b.setAttribute('aria-label','Usuń te klipy');g.append(b)}
+  nowa.append(g);
   if(p.stan!=='gotowe'){
     nowa.append(el('div',{className:p.stan==='blad'?'blad':'',textContent:p.opis}));
     if(p.stan!=='blad'){const i=el('i');i.style.width=Math.max(6,p.krok*23)+'%';nowa.append(el('div',{className:'tor'},i))}
   }
   for(const u of p.uwagi||[])nowa.append(el('div',{className:'uwaga',textContent:u}));
-  p.klipy.forEach((c,x)=>{
-    const n=x+1,nazwa=`cosign-${p.id}-${n}.mp4`,yt=formYT(p,c,n);
-    const u=el('button',{type:'button',textContent:'Udostępnij'});u.onclick=()=>udostepnij(c,nazwa,u);
-    const b=el('button',{type:'button',textContent:'YouTube'});b.onclick=()=>yt.hidden=!yt.hidden;
-    nowa.append(el('video',{src:baza+(c.podglad||c.url),poster:c.okladka?baza+c.okladka:'',controls:true,playsInline:true,preload:'none'}),
-      el('div',{},el('span',{className:'ocena',textContent:c.ocena+'/100'}),c.hook),
-      el('div',{className:'adres',textContent:c.powod||''}),el('div',{className:'rzad'},u,b),yt);
-  });
-  if(p.stan!=='trwa'){
-    const usun=el('button',{type:'button',textContent:'Usuń'});usun.style.cssText='width:100%;margin-top:10px;color:var(--bad)';
-    usun.onclick=async()=>{if(usun.dataset.pewny){await api('/api/prace/'+p.id,{metoda:'DELETE'});karty.delete(p.id);nowa.remove();odswiez()}else{usun.dataset.pewny=1;usun.textContent='Stuknij jeszcze raz, żeby usunąć'}};
-    nowa.append(usun);
-  }
+  if(p.klipy.length)nowa.append(el('div',{className:'siatka'},...p.klipy.map((c,x)=>{
+    const img=el('img',{alt:'',loading:'lazy',decoding:'async'});img.src=baza+c.okladka;
+    const b=el('button',{type:'button',className:'kafel'},img,el('span',{className:'cien'}),el('span',{className:'ocena',textContent:c.ocena}),el('b',{textContent:c.hook}));
+    const y=c.yt.at(-1);if(y)b.append(el('span',{className:'znak'},ikona('yt','i m'),ikona(y.stan==='wyslane'&&y.kiedy*1000>Date.now()?'zegar':STANY[y.stan][0],'i m')));
+    b.onclick=()=>{const d=nowa.dane;otworzKlip(d,d.klipy[x],x+1)};return b})));
   if(k)k.replaceWith(nowa);karty.set(p.id,nowa);return nowa;
 }
 
+/* ---- plan ---- */
+const pl=Object.assign({kanaly:[],ile:3,odstep:30,godz:'12:00'},(()=>{try{return JSON.parse(czytaj('plan'))}catch{}})());
+let planKanaly=new Set(pl.kanaly),wolne=0,auto={};
+{const d=new Date(),[g,m]=pl.godz.split(':');if(d.getHours()*60+d.getMinutes()>g*60+ +m-6)d.setDate(d.getDate()+1);$('p-data').value=naDate(d)}
+$('p-godz').value=pl.godz;$('p-odstep').value=pl.odstep;
+{const w=el('output',{textContent:pl.ile}),zm=x=>{pl.ile=Math.min(10,Math.max(1,pl.ile+x));w.textContent=pl.ile;planZmiana()},a=guzik('−','',()=>zm(-1)),b=guzik('+','',()=>zm(1));a.setAttribute('aria-label','Mniej');b.setAttribute('aria-label','Więcej');$('p-ile').append(a,w,b)}
+const odmiana=(n,a,b,c)=>n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+function planOpis(){
+  const wybrane=kanaly.filter(k=>planKanaly.has(k.id)).length,razem=wybrane*pl.ile;
+  $('p-podsum').textContent=wybrane?`Razem ${razem} ${odmiana(razem,'film','filmy','filmów')}, każdy inny. Masz ${wolne} ${odmiana(wolne,'wolny klip','wolne klipy','wolnych klipów')}.`:'Wybierz kanały.';
+  $('p-podsum').style.color=wybrane&&wolne<razem?'var(--warn)':'';$('p-pokaz').disabled=!wybrane||!wolne;
+  $('p-auto-opis').textContent=auto.wlaczony?`Włączone: od ${auto.godzina}, ${auto.ile} na kanał, co ${auto.odstep} min. Filmy publikują się bez pytania.`:'Sam publikuje wolne klipy każdego dnia o tych godzinach';
+}
+let zegarAuto;
+function planZmiana(){pl.kanaly=[...planKanaly];pl.odstep=+$('p-odstep').value;pl.godz=$('p-godz').value||'12:00';pisz('plan',JSON.stringify(pl));$('bp').textContent='';planOpis();
+  if(auto.wlaczony){clearTimeout(zegarAuto);zegarAuto=setTimeout(()=>zapiszAuto(true),900)}}
+$('p-odstep').onchange=$('p-godz').onchange=planZmiana;
+async function zapiszAuto(wl){
+  try{const a={wlaczony:wl,kanaly:kanaly.filter(k=>planKanaly.has(k.id)).map(k=>k.id),ile:pl.ile,odstep:pl.odstep,godzina:pl.godz};await api('/api/plan/auto',{dane:a});auto=a;$('bp').textContent=''}
+  catch(x){$('bp').textContent=x.message}
+  $('p-auto').checked=!!auto.wlaczony;planOpis();
+}
+$('p-auto').onchange=()=>zapiszAuto($('p-auto').checked);
+let planPodpis='',planPierwszy=true;
+async function plan(){
+  try{
+    const d=await api('/api/plan');wolne=d.wolne;auto=d.auto;$('p-auto').checked=!!auto.wlaczony;
+    if(planPierwszy&&auto.wlaczony){planPierwszy=false;planKanaly=new Set(auto.kanaly);pl.ile=auto.ile;pl.odstep=auto.odstep;pl.godz=auto.godzina;$('p-godz').value=pl.godz;$('p-odstep').value=pl.odstep;$('p-ile').children[1].textContent=pl.ile;rysujKanaly()}
+    planOpis();
+    const p=JSON.stringify(d.wpisy.map(w=>[w.id,w.stan,w.info,w.kiedy]))+new Date().getHours();if(p===planPodpis)return;planPodpis=p;
+    const teraz=Date.now()/1000,grupy=[['Do poprawy',d.wpisy.filter(w=>w.stan==='blad')],['W kolejce i zaplanowane',d.wpisy.filter(w=>w.stan==='czeka'||w.stan==='wysyla'||w.stan==='wyslane'&&w.kiedy>teraz).sort((a,b)=>(a.kiedy||0)-(b.kiedy||0))],['Opublikowane i wysłane',d.wpisy.filter(w=>w.stan==='wyslane'&&!(w.kiedy>teraz)).reverse().slice(0,30)]];
+    $('kolejka').replaceChildren(...grupy.filter(g=>g[1].length).flatMap(([t,w])=>[el('h2',{textContent:`${t} (${w.length})`}),el('div',{className:'panel',style:'animation:none'},...w.map(wierszPlanu))]));
+  }catch(x){$('bp').textContent=x.message}
+}
+function wierszPlanu(w){
+  const img=el('img',{className:'mini',alt:'',loading:'lazy'});if(w.okladka)img.src=baza+w.okladka;
+  const przyciski=[];
+  if(w.stan==='blad')przyciski.push(guzik(w.kiedy>Date.now()/1000?'Ponów':'Wyślij teraz','',async()=>{try{await api(`/api/plan/${w.id}/ponow`,{metoda:'POST'});odswiez();plan()}catch(x){toast(x.message)}}));
+  if(w.stan==='blad'||w.stan==='czeka'){const b=guzik('','x',b=>pewne(b,async()=>{try{await api('/api/plan/'+w.id,{metoda:'DELETE'});plan()}catch(x){toast(x.message)}}),'maly');b.setAttribute('aria-label','Usuń z planu');przyciski.push(b)}
+  if(w.adres)przyciski.push(el('a',{href:w.kiedy>Date.now()/1000?`https://studio.youtube.com/video/${w.adres.split('/').pop()}/edit`:w.adres,target:'_blank',rel:'noreferrer',textContent:w.kiedy>Date.now()/1000?'Zmień':'Otwórz'}));
+  return el('div',{className:'wiersz'},img,el('div',{className:'t'},el('b',{textContent:w.tytul}),el('small',{className:w.stan==='blad'?'blad':'',textContent:`${w.nazwa} · ${stanNapis(w)}`})),...przyciski);
+}
+$('p-pokaz').onclick=async()=>{
+  $('bp').textContent='';$('p-pokaz').disabled=true;
+  try{
+    const start=Math.floor(new Date(`${$('p-data').value}T${$('p-godz').value}`).getTime()/1000);if(!start)throw new Error('Wybierz dzień i godzinę.');
+    const r=await api('/api/plan/uloz',{dane:{kanaly:kanaly.filter(k=>planKanaly.has(k.id)).map(k=>k.id),ile:pl.ile,odstep:pl.odstep,start}});
+    if(!r.wpisy.length)throw new Error('Nie ma wolnych klipów na te godziny.');
+    const pola=r.wpisy.map(w=>{const t=el('input',{value:w.tytul.replace(/[<>]/g,''),maxLength:100});t.setAttribute('aria-label','Tytuł');return t});
+    const wiersze=r.wpisy.map((w,i)=>{const img=el('img',{className:'mini',alt:''});img.src=baza+w.okladka;return el('div',{className:'wiersz'},img,el('div',{className:'t'},el('small',{textContent:`${kiedyNapis(w.kiedy)} · ${kanaly.find(k=>k.id===w.kanal)?.nazwa||''}`}),pola[i]))});
+    const blad=el('div',{className:'blad'}),n=r.wpisy.length;
+    const ok=guzik(`Zaplanuj ${n} ${odmiana(n,'film','filmy','filmów')}`,'yt',async()=>{ok.disabled=true;
+      try{await api('/api/plan',{dane:{wpisy:r.wpisy.map((w,i)=>({praca:w.praca,nr:w.nr,kanal:w.kanal,tytul:pola[i].value.trim(),opis:w.opis.replace(/[<>]/g,''),kiedy:w.kiedy,widocznosc:'public'}))}});$('arkusz').close();toast('Zaplanowane. Wysyłam na YouTube z godziną publikacji.');odswiez();plan()}
+      catch(x){blad.textContent=x.message;ok.disabled=false}},'glowny');
+    arkusz('Sprawdź plan',...(n<r.potrzeba?[el('div',{className:'uwaga',textContent:`Brakuje klipów: jest ${n} z ${r.potrzeba}. Zrób więcej albo zaplanuj tyle.`})]:[]),el('p',{style:'margin:8px 0 0',textContent:'Filmy staną się publiczne o podanych godzinach. Tytuły możesz poprawić.'}),...wiersze,ok,blad);
+  }catch(x){$('bp').textContent=x.message}finally{planOpis()}
+};
+function rysujKanaly(){$('plan-brak').hidden=kanaly.length>0;$('plan-form').hidden=!kanaly.length;wyborKanalow($('p-kanaly'),planKanaly,false,planZmiana);planOpis()}
+
 /* ---- konta ---- */
-let zegarKont;
+let zegarKont,ileKanalow=-1;
 async function konta(){
   clearTimeout(zegarKont);
   try{
-    const k=await api('/api/konta'),y=k.youtube;
-    $('yt-kropka').className='kropka'+(y.polaczone?' ok':'');
-    $('yt-stan').textContent=y.polaczone?'Połączone':y.klucz?'Klucz zapisany, zaloguj się':'Nie połączone';
-    $('yt-klucz').hidden=y.klucz;$('yt-polacz').hidden=!y.klucz||y.polaczone;$('yt-odlacz').hidden=!y.klucz;
+    const k=await api('/api/konta'),y=k.youtube;kanaly=y.kanaly;
+    if(ileKanalow>=0&&kanaly.length>ileKanalow)toast(`Dodano kanał ${kanaly.at(-1).nazwa}`);ileKanalow=kanaly.length;
+    if(!pl.kanaly.length&&!planKanaly.size)planKanaly=new Set(kanaly.map(x=>x.id));
+    $('yt-kanaly').replaceChildren(...kanaly.map(c=>{const b=guzik('','kosz',b=>pewne(b,async()=>{try{await api('/api/youtube/odlacz?kanal='+encodeURIComponent(c.id),{metoda:'POST'});ileKanalow=-1;konta()}catch(x){$('by').textContent=x.message}}),'maly');b.setAttribute('aria-label','Odłącz '+c.nazwa);
+      return el('div',{className:'wiersz'},awatar(c),el('div',{className:'t'},el('b',{textContent:c.nazwa}),el('small',{className:c.wygaslo?'blad':'',textContent:c.wygaslo?'Logowanie wygasło, dodaj kanał jeszcze raz':'Połączony'})),b)}));
+    $('yt-klucz').hidden=y.klucz;$('yt-polacz').hidden=!y.klucz||!!y.czeka;$('yt-odlacz').hidden=!y.klucz;
+    $('yt-polacz').lastChild.textContent=kanaly.length?'Dodaj kolejny kanał':'Dodaj kanał';
     $('yt-kod').hidden=!y.czeka;if(y.czeka)$('kodyt').textContent=y.czeka;
-    if(y.blad)$('by').textContent=y.blad;else if(y.polaczone)$('by').textContent='';
+    if(y.blad)$('by').textContent=y.blad;
     $('cl-kropka').className='kropka'+(k.claude?' ok':'');$('cl-stan').textContent=k.claude?'Claude jest na komputerze':'Brak Claude na komputerze';
-    if(!$('yt-kod').hidden&&!$('s-konta').hidden)zegarKont=setTimeout(konta,6000);
+    if(!$('s-plan').hidden)rysujKanaly();
+    if(y.czeka&&!$('s-konta').hidden&&!document.hidden)zegarKont=setTimeout(konta,6000);
   }catch(e){$('by').textContent=e.message}
 }
 $('klucz').onsubmit=async e=>{e.preventDefault();try{await api('/api/youtube/klucz',{dane:{client_id:$('cid').value,client_secret:$('cs').value}});$('cs').value='';$('by').textContent='';konta()}catch(x){$('by').textContent=x.message}};
-$('yt-polacz').onclick=async()=>{try{const r=await api('/api/youtube/start',{metoda:'POST'});$('kodyt').textContent=r.kod;$('yt-kod').hidden=false;$('by').textContent='';konta()}catch(x){$('by').textContent=x.message}};
-$('yt-odlacz').onclick=async()=>{try{await api('/api/youtube/odlacz',{metoda:'POST'});$('yt-kod').hidden=true;konta()}catch(x){$('by').textContent=x.message}};
+$('yt-polacz').onclick=async()=>{$('by').textContent='';try{await api('/api/youtube/start',{metoda:'POST'});konta()}catch(x){$('by').textContent=x.message}};
+$('kopiuj').onclick=()=>navigator.clipboard.writeText($('kodyt').textContent).then(()=>toast('Skopiowano kod'),()=>toast('Przytrzymaj kod, żeby go skopiować'));
+$('yt-odlacz').onclick=e=>pewne(e.currentTarget,async()=>{try{await api('/api/youtube/odlacz',{metoda:'POST'});ileKanalow=-1;konta()}catch(x){$('by').textContent=x.message}});
 $('wyloguj').onclick=()=>{pisz('kod','');location.reload()};
 
 /* ---- praca ---- */
-let zegar;
+let zegar,start=false,pracuje=false,ostatnie=[];
 function widok(zalogowany){$('wejscie').hidden=zalogowany;$('apka').hidden=$('nav').hidden=!zalogowany}
 async function odswiez(){
   clearTimeout(zegar);
   try{
-    const prace=await api('/api/prace');
+    const prace=await api('/api/prace');ostatnie=prace;
     widok(true);czcionki();tlo();$('stan').textContent='połączono';
+    if(!start){start=true;pokaz(czytaj('ekran')||'nowy')}
     const ids=new Set(prace.map(p=>p.id));for(const [id,k] of karty)if(!ids.has(id)){k.remove();karty.delete(id)}
     prace.forEach((p,i)=>{const k=karta(p);if($('lista').children[i]!==k)$('lista').insertBefore(k,$('lista').children[i]||null)});
     $('pusto').hidden=prace.length>0;
+    pracuje=prace.some(p=>['trwa','czeka'].includes(p.stan)||p.klipy.some(c=>c.yt.some(y=>['czeka','wysyla'].includes(y.stan))));
+    if(!$('s-plan').hidden)plan();
   }catch(e){
     if(e.status===401||e.status===429){widok(false);$('stan').textContent='';if(kod)$('bk').textContent=e.message;return}
     $('stan').textContent='komputer nie odpowiada';
     if($('apka').hidden){widok(false);$('bk').textContent='Nie mogę połączyć się z komputerem. Włącz Tailscale.'}
   }
-  zegar=setTimeout(odswiez,3000);
+  // często tylko wtedy, gdy coś się dzieje; w tle wcale
+  if(!document.hidden)zegar=setTimeout(odswiez,pracuje?3000:15000);
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&kod){odswiez();if(!$('s-konta').hidden)konta()}});
 $('wejscie').onsubmit=async e=>{e.preventDefault();
   if(obca){
     let u;try{u=new URL($('adres').value)}catch{u=null}
@@ -392,7 +571,7 @@ $('nowa').onsubmit=async e=>{e.preventDefault();
       przycisk.textContent='Wysyłam film…';
       z.plik=(await api('/api/plik',{cialo:f,naglowki:{'X-Nazwa':encodeURIComponent(f.name)}})).plik;
     }else if(komputer){z.komputer=komputer}else{z.link=$('link').value.trim();if(!z.link)throw new Error('Wklej link albo dodaj film plusem.')}
-    await api('/api/prace',{dane:z});$('link').value='';$('plik').value='';$('plik-nazwa').hidden=true;komputer='';pokaz('klipy');await odswiez();
+    await api('/api/prace',{dane:z});$('link').value='';$('plik').value='';$('plik-nazwa').hidden=true;komputer='';pokaz('klipy');toast('Zaczynam. Możesz zamknąć aplikację, komputer pracuje dalej.');await odswiez();
   }catch(x){$('bn').textContent=x.message}
   finally{przycisk.disabled=false;przycisk.textContent='Zrób klipy'}
 };
