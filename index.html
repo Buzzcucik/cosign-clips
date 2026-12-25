@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self' https://*.ts.net; media-src 'self' https://*.ts.net">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cosign Clips</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ikona.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070b13">
+<style>
+@font-face{font-family:Geist;font-weight:100 900;src:url(geist-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Geist;font-weight:100 900;src:url(geist-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF}
+:root{color-scheme:dark;--night:#070b13;--line:rgba(190,215,240,.13);--line2:rgba(190,215,240,.26);--wash:rgba(190,215,240,.07);--ink:#eef3f8;--dim:#a3b0c0;--mint:#8ff0cb;--violet:#8a97ff;--bad:#ff9d9d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.5 Geist,system-ui,sans-serif;background:radial-gradient(1px 1px at 20% 12%,#fff8,transparent),radial-gradient(1px 1px at 72% 8%,#fff6,transparent),radial-gradient(1px 1px at 88% 30%,#fff5,transparent),radial-gradient(1px 1px at 9% 44%,#fff5,transparent),radial-gradient(1px 1px at 55% 22%,#fff7,transparent),radial-gradient(90% 40% at 50% 0,#8a97ff22,transparent),linear-gradient(#0a1420,#070b13 70%)}
+main{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.03em;margin:18px 0 6px}
+.marka{font-weight:600}.marka i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:8px;box-shadow:0 0 14px var(--mint)}
+p{color:var(--dim);margin:0 0 18px}
+.panel{background:rgba(13,20,32,.66);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px}
+input,select,button,.btn{font:inherit;color:inherit;width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line2);background:var(--wash);padding:0 12px}
+select option{background:#0f1622}
+.dwa{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+button.glowny{background:var(--ink);color:#0a0f18;font-weight:600;margin-top:14px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.blad{color:var(--bad);margin-top:8px}
+.tor{height:6px;border-radius:3px;background:var(--wash);overflow:hidden;margin:8px 0}
+.tor i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--mint));transition:width .6s}
+.adres{font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+video{width:100%;max-height:70vh;border-radius:12px;background:#000;margin:10px 0 6px}
+.ocena{color:var(--mint);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+</style></head><body><main>
+<div class="marka"><i></i>Cosign Clips</div>
+<form id="wejscie" class="panel" hidden>
+  <div id="pa" hidden><label for="adres">Adres komputera</label>
+  <input id="adres" type="url" inputmode="url" placeholder="https://komputer.nazwa.ts.net" autocapitalize="none"></div>
+  <label for="kod">Kod z okna programu na komputerze</label>
+  <input id="kod" autocomplete="off" autocapitalize="none" required>
+  <button class="glowny">Połącz</button><div class="blad" id="bk" role="alert"></div>
+</form>
+<section id="apka" hidden>
+  <h1>Wklej link. Dostań klipy.</h1><p>Montaż robi Twój komputer.</p>
+  <form id="nowa" class="panel">
+    <label for="link">Link z YouTube, TikToka lub Twitcha</label>
+    <input id="link" type="url" inputmode="url" placeholder="https://youtu.be/…" required>
+    <div class="dwa"><div><label for="styl">Styl napisów</label><select id="styl">
+      <option>mocny</option><option>komiks</option><option>gruby</option><option>zabawny</option><option>czysty</option><option>cosign</option><option>neon</option></select></div>
+      <div><label for="ile">Ile klipów</label><select id="ile"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></div></div>
+    <label for="outro">Outro (po angielsku)</label><input id="outro" value="Follow for more." maxlength="120" required>
+    <button class="glowny">Zrób klipy</button><div class="blad" id="bn" role="alert"></div>
+  </form>
+  <div id="lista" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...dzieci)=>{const e=Object.assign(document.createElement(tag),props);e.append(...dzieci);return e};
+const obca=location.hostname.endsWith('github.io');
+let baza='',kod='';
+try{baza=obca?localStorage.getItem('adres')||'':'';kod=localStorage.getItem('kod')||''}catch{}
+$('pa').hidden=!obca;$('adres').required=obca;$('adres').value=baza;
+async function api(url,dane){
+  if(obca&&!baza)throw Object.assign(new Error('Podaj adres komputera.'),{status:401});
+  const naglowki={Authorization:'Bearer '+kod};
+  if(dane)naglowki['Content-Type']='application/json';
+  const r=await fetch(baza+url,{method:dane?'POST':'GET',headers:naglowki,body:dane&&JSON.stringify(dane)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(new Error(typeof j.detail==='string'?j.detail:'Coś poszło nie tak.'),{status:r.status});
+  return j;
+}
+const karty=new Map();
+function karta(p){
+  let k=karty.get(p.id);
+  const podpis=p.stan+p.krok+p.klipy.length;
+  if(k&&k.dataset.p===podpis)return k;
+  const nowa=el('div',{className:'panel'},el('div',{className:'adres',textContent:p.link}));
+  nowa.dataset.p=podpis;
+  if(p.stan!=='gotowe'){
+    nowa.append(el('div',{className:p.stan==='blad'?'blad':'',textContent:p.opis}));
+    if(p.stan!=='blad'){const i=el('i');i.style.width=Math.max(5,p.krok*23)+'%';nowa.append(el('div',{className:'tor'},i))}
+  }
+  for(const u of p.uwagi||[])nowa.append(el('div',{className:'adres',textContent:u}));
+  p.klipy.forEach((c,n)=>{
+    const src=baza+c.url;
+    nowa.append(el('video',{src,controls:true,playsInline:true,preload:'metadata'}),
+      el('div',{},el('span',{className:'ocena',textContent:c.ocena+'/100 '}),c.hook),
+      el('a',{className:'btn',href:src,download:`cosign-${p.id}-${n+1}.mp4`,textContent:'Zapisz klip'}));
+  });
+  if(k)k.replaceWith(nowa);
+  karty.set(p.id,nowa);return nowa;
+}
+let zegar;
+async function odswiez(){
+  clearTimeout(zegar);
+  try{
+    const prace=await api('/api/prace');
+    $('wejscie').hidden=true;$('apka').hidden=false;$('bn').textContent='';
+    prace.forEach((p,i)=>{const k=karta(p);if($('lista').children[i]!==k)$('lista').insertBefore(k,$('lista').children[i]||null)});
+  }catch(e){
+    if(e.status===401){$('apka').hidden=true;$('wejscie').hidden=false;return}
+    $('apka').hidden=false;$('bn').textContent='Nie mogę połączyć się z komputerem.';
+  }
+  zegar=setTimeout(odswiez,3000);
+}
+$('wejscie').onsubmit=async e=>{e.preventDefault();
+  if(obca){
+    let u;try{u=new URL($('adres').value)}catch{u=null}
+    if(!u||u.protocol!=='https:'||!u.hostname.endsWith('.ts.net')){$('bk').textContent='Adres musi mieć postać https://….ts.net';return}
+    baza=u.origin;
+  }
+  kod=$('kod').value.trim().toLowerCase();
+  try{await api('/api/prace');try{localStorage.setItem('kod',kod);localStorage.setItem('adres',baza)}catch{}$('bk').textContent='';odswiez()}
+  catch(x){$('bk').textContent=x.status?x.message:'Nie mogę połączyć się z komputerem. Czy Tailscale jest włączony?'}
+};
+$('nowa').onsubmit=async e=>{e.preventDefault();try{await api('/api/prace',{link:$('link').value,styl:$('styl').value,ile:+$('ile').value,outro:$('outro').value});$('link').value='';await odswiez()}catch(x){$('bn').textContent=x.message}};
+odswiez();
+</script></body></html>
