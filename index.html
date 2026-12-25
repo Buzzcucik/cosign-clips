@@ -322,7 +322,7 @@ function karta(p){
     const n=x+1,nazwa=`cosign-${p.id}-${n}.mp4`,yt=formYT(p,c,n);
     const u=el('button',{type:'button',textContent:'Udostępnij'});u.onclick=()=>udostepnij(c,nazwa,u);
     const b=el('button',{type:'button',textContent:'YouTube'});b.onclick=()=>yt.hidden=!yt.hidden;
-    nowa.append(el('video',{src:baza+c.url,controls:true,playsInline:true,preload:'metadata'}),
+    nowa.append(el('video',{src:baza+(c.podglad||c.url),poster:c.okladka?baza+c.okladka:'',controls:true,playsInline:true,preload:'none'}),
       el('div',{},el('span',{className:'ocena',textContent:c.ocena+'/100'}),c.hook),
       el('div',{className:'adres',textContent:c.powod||''}),el('div',{className:'rzad'},u,b),yt);
   });
